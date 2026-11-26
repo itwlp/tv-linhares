@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Pacote de vídeos do dia, de um catálogo escolhido à mão.">
+<!-- Só carrega o que é desta página; script injetado e link javascript: não rodam. O style inline é das cores por página. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#effaf1">
+<title>TV Linhares</title>
+<link rel="icon" href="icones/tl.svg" type="image/svg+xml">
+<link rel="icon" href="icones/tl-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icones/tl-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fontes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Estilo e script são comuns às duas páginas; ao mudar estilo.css ou pagina.js, aumente o ?v= nas duas -->
+<link rel="stylesheet" href="estilo.css?v=20261126a">
+<style>
+  /* Cores desta página: fundo verde-claro, acento vermelho, destaque azul */
+  :root{--bg:#effaf1;--bg-2:#d9f3df;--card-edge:var(--green)}
+</style>
+</head>
+<body data-plano="plano.json" data-titulo="TV Linhares de " data-meta="60">
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i><b class="sol"></b><b class="nuvem n1"></b><b class="nuvem n2"></b><b class="balao"></b><b class="flor"></b></div>
+<header class="site-header">
+  <a class="brand" href="./" aria-label="TV Linhares, início">
+    <span class="brand-mark">tl<span class="dot">.</span></span>
+    <span class="brand-text">
+      <span class="brand-name">TV Linhares</span>
+      <span class="brand-role mono">PLANO DA SEMANA</span>
+    </span>
+  </a>
+  <nav class="abas" aria-label="Seções">
+    <a href="./" aria-current="page">Crianças</a>
+    <a href="./pais.html">Para os pais</a>
+  </nav>
+  <span class="pill mono" id="data-pill" hidden></span>
+</header>
+
+<main class="wrap">
+  <section class="hero reveal">
+    <p class="ghost" aria-hidden="true">TV Linhares</p>
+    <p class="mono tiny"><span class="accent">HOJE NA TV</span> / 1 HORA, SEM TRABALHO</p>
+    <h1 id="titulo">TV Linhares de <em>hoje</em></h1>
+    <p class="sub" id="sub">Carregando o plano…</p>
+    <div class="scatter" aria-hidden="true"><span class="toy t1"></span><span class="toy t2"></span><span class="toy t3"></span><span class="toy t4"></span></div>
+  </section>
+
+  <section class="roda reveal carregando" id="roda" aria-label="Vídeos de hoje" aria-busy="true">
+    <div class="carousel"><div class="ring" id="ring"></div></div>
+    <div class="roda-foot">
+      <button class="chev" id="prev" aria-label="Vídeo anterior">&lsaquo;</button>
+      <p class="mono tiny"><span class="accent" id="cur-index">1</span> / <span id="cur-total">1</span> &nbsp; <span id="cur-title"></span></p>
+      <button class="chev" id="next" aria-label="Próximo vídeo">&rsaquo;</button>
+    </div>
+    <div class="steps" id="steps"><button type="button" tabindex="-1" aria-hidden="true"><i></i>0:00</button></div>
+  </section>
+
+  <p class="dust" aria-hidden="true"><span>Hora de ver.</span><span>Hora de parar.</span></p>
+
+  <div class="brinq-area">
+    <div class="brinq-wrap"><button type="button" class="brinq" id="brinq" aria-label="Girar o brinquedo"></button></div>
+    <p class="mono tiny muted">TOQUE PARA GIRAR</p>
+  </div>
+
+  <div id="aviso" class="warn" hidden></div>
+
+  <section class="tcard reveal" id="hoje" hidden>
+    <a class="btn-discuss" id="tocar" href="#" target="_blank" rel="noopener"><span id="tocar-txt">Tocar o pacote de hoje</span><span class="btn-icon" aria-hidden="true">▶</span></a>
+    <ol id="lista"></ol>
+    <p class="meta" id="notas" hidden></p>
+    <p class="meta">Abra no app YouTube do celular e toque em transmitir para a TV. Desligue a reprodução automática no player para a fila parar no fim.</p>
+    <p class="meta">Cada dia tem até meia hora dos desenhos de que eles gostam e o resto com vídeos calmos, de gente e bichos de verdade. O dia começa nos mais agitados e termina nos mais calmos.</p>
+  </section>
+
+  <section class="tcard reveal" id="proximos" hidden>
+    <details>
+      <summary>Próximos dias</summary>
+      <div id="dias" style="margin-top:14px"></div>
+    </details>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="mono tiny" id="rodape"></p>
+</footer>
+<script src="pagina.js?v=20261126a"></script>
+</body>
+</html>
