@@ -170,6 +170,13 @@ ol li a{font-weight:500;font-size:17px;letter-spacing:-.01em}
 ol li a:hover{color:var(--accent)}
 .dur{font-family:var(--font-mono);font-size:11px;color:var(--muted);white-space:nowrap}
 .meta{color:var(--muted);font-size:.9rem}
+/* Votos de um toque: só aparecem no aparelho liberado (pagina.js) */
+.voto{display:flex;gap:8px;margin-top:6px}
+.vb{min-width:44px;min-height:36px;padding:4px 10px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font-size:18px;line-height:1;cursor:pointer;filter:grayscale(1);opacity:.65;transition:filter .2s,opacity .2s,transform .15s,border-color .2s}
+.vb:hover{opacity:1;filter:none}
+.vb.on{filter:none;opacity:1;border-color:var(--accent);transform:scale(1.06)}
+.vb:disabled{cursor:progress}
+.vb:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 details summary{cursor:pointer;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;list-style:none}
 details summary::before{content:"+ ";color:var(--accent)}
@@ -293,9 +300,6 @@ ol li:hover{padding-left:8px}
 .li-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
 .li-txt .meta{font-size:.82rem}
 .tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:var(--bg-2);color:var(--ink-2);font-family:var(--font-mono);font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;vertical-align:2px;white-space:nowrap}
-.votos{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.04em;color:var(--muted)}
-ol li .votos a{font-size:inherit;font-weight:400;letter-spacing:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:2px}
-ol li .votos a:hover{color:var(--accent)}
 .vcard .d{display:inline-block;border-radius:12px;line-height:1.5}
 .vcard .d .tag{margin-left:4px;background:rgba(255,255,255,.35);color:inherit;vertical-align:0}
 /* ---- Cabeçalho no celular: a data já está no título; as abas não quebram ---- */
